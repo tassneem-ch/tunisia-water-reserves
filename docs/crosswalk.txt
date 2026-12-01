@@ -1,0 +1,36 @@
+==============================================================================
+CROSSWALK BY COORDINATE  ->  crosswalk_dams.csv  (36 dams)
+==============================================================================
+ID pairs that DO NOT agree between the two tables:
+   daily.id_barrage=1   master.id=6    Barrage BOU-HEURTMA  /  bouheurtma
+   daily.id_barrage=6   master.id=7    Barrage JOUMINE  /  joumine
+   daily.id_barrage=7   master.id=8    Barrage GHEZALAH  /  ghezala
+   daily.id_barrage=8   master.id=9    Barrage SEJNANE  /  sejnane
+   daily.id_barrage=9   master.id=10   barrage Zarga  /  zarga
+   daily.id_barrage=10  master.id=11   Barrage SIDI EL BARRAK  /  selbarrak
+   daily.id_barrage=11  master.id=12   Barrage Ziatine  /  ziatine
+   daily.id_barrage=12  master.id=13   Barrage Gamgoum  /  gamgoum
+   daily.id_barrage=13  master.id=14   Barrage SILIANA  /  siliana
+   daily.id_barrage=14  master.id=15   Barrage LAKHMESS  /  lakhmess
+   daily.id_barrage=15  master.id=16   Barrage RMIL  /  rmil
+   daily.id_barrage=16  master.id=17   Barrage BIR M'CHERGA  /  birmcherga
+   daily.id_barrage=17  master.id=18   Barrage RMEL  /  rmel
+   daily.id_barrage=18  master.id=19   Barrage NEBHANA  /  nebhana
+   daily.id_barrage=19  master.id=20   Barrage SIDI SAAD  /  sidisaad
+   daily.id_barrage=20  master.id=21   Barrage El HAOUAREB  /  elhaouareb
+   daily.id_barrage=21  master.id=22   Barrage Sficifa  /  sficifa
+   daily.id_barrage=22  master.id=23   Barrage SIDI AÏCH  /  sidiach
+   daily.id_barrage=23  master.id=24   Barrage EL BREK  /  elbrek
+   daily.id_barrage=24  master.id=25   Barrage BEZIRK  /  bezirk
+   daily.id_barrage=37  master.id=5    Barrage SIDI SALEM  /  sidisalem
+   daily.id_barrage=38  master.id=1    Barrage MELLEGUE  /  mellegue
+=> joining on id_barrage = master.id would DROP 22 dams and silently pair others with wrong metadata.
+=> joining on the Arabic/Latin name matches 0 rows. Coordinates match 36/36.
+
+Dam present in master but with NO daily readings: 0
+
+Dams where Cap_tot_act changes day to day (should be constant):
+   id=14 سدّ الأخماس          values=['5.65', '7.22']
+   id=24 سدّ بازيرك           values=['4.94', '5.01']
+
+WEATHER: weather_openmeteo.csv  4032 rows, 36 dams, 112 days

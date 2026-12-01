@@ -1,0 +1,65 @@
+==============================================================================
+1. GEOCOORDINATE VALIDATION (Tunisia bbox: lat 30.2-37.5, lon 7.5-11.6)
+==============================================================================
+  master rows OUTSIDE Tunisia: 1 / 36
+     id= 36 sarrat           lat=49.9167 lon=26.5833
+  daily rows OUTSIDE Tunisia: 87 / 3132
+     سدّ سارّات                   87 rows
+
+==============================================================================
+2. MISSING DAYS
+==============================================================================
+  present 87 days, span 90, missing 3:
+     2025-08-16 (Saturday)
+     2025-09-15 (Monday)
+     2025-09-16 (Tuesday)
+
+==============================================================================
+3. JOIN INTEGRITY: daily.id_barrage  vs  master.id
+==============================================================================
+  daily ids not in master : ['37', '38']
+  master ids not in daily : ['5', '25']
+     daily id=37: Nom_Fr=سدّ سيدي سالم lat=36.5907 lon=9.39706 Cap=580.35 Cote=814.0
+     daily id=38: Nom_Fr=سدّ الملاّق lat=36.3144 lon=8.70273 Cap=51.13 Cote=268.0
+     master id=5: Nom_Fr=sidisalem lat=36.5907 lon=9.39706 Cap=580.35 Cote=115
+     master id=25: Nom_Fr=bezirk lat=36.7159 lon=10.6262 Cap=5.01 Cote=54.62
+
+  name-based join would match 0 of 36  (master=Latin, daily=Arabic)
+
+==============================================================================
+4. CAN WE BUILD A CROSSWALK BY COORDINATE?
+==============================================================================
+  exact coordinate matches: 36/36
+  UNMATCHED by coordinate (0):
+
+==============================================================================
+5. OTHER QUALITY CHECKS
+==============================================================================
+  dams at stock=0 on the latest day: 
+     1 -> ['سدّ سيدي يعيش']
+
+  IDENTITY CHECK  stock(t) = stock(t-1) + apports - lachers
+     checked=3096  violations=399 (12.9%)
+     gap=    4.99  2025-10-04 سدّ الملاّق          expected=25.23 actual=20.24
+     gap=    2.15  2025-10-09 سدّ سيدي سالم        expected=135.05 actual=137.20
+     gap=    2.09  2025-10-08 سدّ سيدي سالم        expected=133.35 actual=135.44
+     gap=    1.63  2025-10-07 سدّ سيدي سالم        expected=132.11 actual=133.74
+     gap=    1.39  2025-09-17 سدّ سيدي سالم        expected=135.35 actual=133.96
+     gap=    1.30  2025-09-17 سدّ سيدي البرّاق     expected=118.94 actual=117.64
+
+  Cap_tot_act constant per dam? (capacity should not change day to day)
+     dams where Cap_tot_act varies: 2 -> ['14', '24']
+
+  duplicate Cote value(s) in master: ['136']
+     Cote=136 -> id=33 melah
+     Cote=136 -> id=34 tine
+
+  'Bassin_versant' is NUMERIC (catchment area km2?) not a watershed NAME.
+     master range 36 - 10,300
+
+==============================================================================
+6. HEADER SEMANTICS: are Nom_Fr / Nom_Ar swapped?
+==============================================================================
+  daily.Nom_Fr contains Arabic script : 3132/3132  <-- labeled 'Fr'
+  daily.Nom_Ar contains Latin letters : 3132/3132  <-- labeled 'Ar'
+  => HEADERS ARE SWAPPED. Also master.Nom_Ar is mojibake ('?????????') = 0 real Arabic.

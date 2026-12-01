@@ -1,0 +1,125 @@
+==============================================================================
+TABLE 1 - daily_barrage.csv  (GRAIN: one row per dam per day)
+==============================================================================
+rows=3132  cols=23
+columns: _id, Date, Nom_Fr, Nom_Ar, Latitude, Longitude, Bassin_versant, fonctionnel, apports, id_barrage, lachers, stock, cumul_mensuel_apports, cumul_annuel_apports, cumul_mensuel_lachers, cumul_annuel_lachers, moy_mois, cumul_annee_prec, moy_periode, stock_annee_prec, Cap_tot_act, Cote, Cap_tot_init
+
+Date range: 2025-07-15 -> 2025-10-12   distinct days=87
+calendar span = 90 days, present = 87, MISSING DAYS = 3
+
+distinct id_barrage=36  distinct Nom_Fr=36
+rows per dam: min=87 max=87
+dams NOT having a row every day: 0
+
+DUPLICATE (Date,id_barrage) keys: 0
+
+------------------------------------------------------------------------------
+COLUMN PROFILE (daily)
+------------------------------------------------------------------------------
+column                      empty  distinct   sample values
+_id                             0      3132   ['1', '2', '3']
+Date                            0        87   ['2025-10-12T00:00:00', '2025-10-11T00:00:00', '2025-10-10T00:00:00']
+Nom_Fr                          0        36   ['سدّ الملاّق', 'سدّ سارّات', 'سدّ بني مطير']
+Nom_Ar                          0        36   ['Barrage MELLEGUE', 'Barrage SARRAT', 'Barrage BEN METIR']
+Latitude                        0        36   ['36.3144', '49.9167', '36.7471']
+Longitude                       0        36   ['8.70273', '26.5833', '8.74188']
+Bassin_versant                  0        36   ['10300.0', '1850.0', '103.0']
+fonctionnel                     0         1   ['1']
+apports                         0        50   ['0.3', '0.0', '0.01']
+id_barrage                      0        36   ['38', '36', '2']
+lachers                         0        72   ['0.02', '0.01', '0.04']
+stock                           0      1629   ['20.69', '7.73', '36.32']
+cumul_mensuel_apports           0       172   ['6.78', '0.01', '0.0']
+cumul_annuel_apports            0       629   ['13.23', '1.27', '0.02']
+cumul_mensuel_lachers           0       527   ['14.73', '0.11', '0.52']
+cumul_annuel_lachers            0      1014   ['15.33', '0.47', '1.81']
+moy_mois                        0        93   ['27.0', '1.85', '0.71']
+cumul_annee_prec                0       527   ['18.61', '1.61', '0.2']
+moy_periode                     0      1363   ['41.75', '3.4', '0.49']
+stock_annee_prec                0      1386   ['21.25', '4.0', '31.28']
+Cap_tot_act                     0        38   ['51.13', '21.0', '60.39']
+Cote                            0        36   ['268.0', '21.0', '61.63']
+Cap_tot_init                    0        35   ['261.44', '546.0', '436.5']
+
+------------------------------------------------------------------------------
+NUMERIC PARSE CHECK (Power Query will need to handle these)
+------------------------------------------------------------------------------
+  apports                    OK (all parseable as number)
+  lachers                    OK (all parseable as number)
+  stock                      OK (all parseable as number)
+  cumul_mensuel_apports      OK (all parseable as number)
+  cumul_annuel_apports       OK (all parseable as number)
+  cumul_mensuel_lachers      OK (all parseable as number)
+  cumul_annuel_lachers       OK (all parseable as number)
+  moy_mois                   OK (all parseable as number)
+  cumul_annee_prec           OK (all parseable as number)
+  moy_periode                OK (all parseable as number)
+  stock_annee_prec           OK (all parseable as number)
+  Cap_tot_act                OK (all parseable as number)
+  Cote                       OK (all parseable as number)
+  Cap_tot_init               OK (all parseable as number)
+  Latitude                   OK (all parseable as number)
+  Longitude                  OK (all parseable as number)
+  Bassin_versant             OK (all parseable as number)
+  fonctionnel                OK (all parseable as number)
+  id_barrage                 OK (all parseable as number)
+
+------------------------------------------------------------------------------
+VALUE ANOMALIES
+------------------------------------------------------------------------------
+  stock              min=        0.00  max=      191.08  negatives=0
+  apports            min=        0.00  max=        4.79  negatives=0
+  lachers            min=        0.00  max=        4.34  negatives=0
+  stock_annee_prec   min=        0.00  max=      154.51  negatives=0
+  Cap_tot_act        min=        2.00  max=      580.35  negatives=0
+  Cap_tot_init       min=       18.04  max=      849.00  negatives=0
+
+  fill rate stock/Cap_tot_act > 100% : 0 of 3132 rows
+
+------------------------------------------------------------------------------
+YoY FIELDS PRESENT (these are our benchmark columns)
+------------------------------------------------------------------------------
+  stock_annee_prec       non-empty/non-zero: 2903/3132
+  cumul_annee_prec       non-empty/non-zero: 2840/3132
+  moy_mois               non-empty/non-zero: 3055/3132
+  moy_periode            non-empty/non-zero: 3128/3132
+
+==============================================================================
+TABLE 2 - metadonnees_barrages.csv  (GRAIN: one row per dam = DIMENSION)
+==============================================================================
+rows=36  cols=12
+columns: _id, id, Nom_Fr, Bassin_versant, Cote, Cap_tot_init, Cap_tot_act, Annee_prod, Nom_Ar, fonctionnel, Latitude, Longitude
+
+------------------------------------------------------------------------------
+COLUMN PROFILE (master)
+------------------------------------------------------------------------------
+  _id                  empty=  0  distinct= 36  sample=['1', '2', '3', '4']
+  id                   empty=  0  distinct= 36  sample=['1', '2', '3', '4']
+  Nom_Fr               empty=  0  distinct= 36  sample=['mellegue', 'benmetir', 'kasseb', 'barbara']
+  Bassin_versant       empty=  0  distinct= 36  sample=['10300', '103', '101', '177']
+  Cote                 empty=  0  distinct= 35  sample=['265', '436.5', '292.04', '182']
+  Cap_tot_init         empty=  0  distinct= 36  sample=['267.67', '61.63', '81.875', '74.82']
+  Cap_tot_act          empty=  0  distinct= 36  sample=['51.13', '60.393', '76.9', '64.7']
+  Annee_prod           empty=  0  distinct= 26  sample=['1954', '1968', '1998', '1981']
+  Nom_Ar               empty=  0  distinct= 15  sample=['?????????', '??????', '?????', '???? ????????']
+  fonctionnel          empty=  0  distinct=  1  sample=['1']
+  Latitude             empty=  0  distinct= 36  sample=['36.3144', '36.7471', '36.7614', '36.7341']
+  Longitude            empty=  0  distinct= 36  sample=['8.70273', '8.74188', '9.0023', '8.53173']
+
+JOIN CHECK  master.id (36) vs daily.id_barrage (36)
+  in daily but NOT in master: ['37', '38']
+  in master but NOT in daily: ['25', '5']
+
+  name-key mismatches (same name, different id): {}
+  names only in daily: ['سدّ الأخماس', 'سدّ البراك', 'سدّ الحركة', 'سدّ الرمال', 'سدّ الرميل', 'سدّ الزياتين', 'سدّ الكبير', 'سدّ الملاّق', 'سدّ الهما', 'سدّ الهوارب', 'سدّ بازيرك', 'سدّ بربرة', 'سدّ بني مطير', 'سدّ بو هرتمة', 'سدّ بير مشارقة', 'سدّ تين', 'سدّ جومين', 'سدّ زرقة', 'سدّ سارّات', 'سدّ سجنان', 'سدّ سفيسيفا', 'سدّ سليانة', 'سدّ سيدي البرّاق', 'سدّ سيدي سالم', 'سدّ سيدي يعيش', 'سدّ شيبة', 'سدّ غزالة', 'سدّ قمقوم', 'سدّ كسّاب', 'سدّ لبنة', 'سدّ مصري', 'سدّ ملاح', 'سدّ مولا', 'سدّ نبهانة', 'سيدي سعد', 'سيدي عبيد']
+  names only in master: ['abid', 'barbara', 'benmetir', 'bezirk', 'birmcherga', 'bouheurtma', 'chiba', 'elbrek', 'elhaouareb', 'gamgoum', 'ghezala', 'harka', 'hma', 'joumine', 'kasseb', 'kebir', 'lakhmess', 'lebna', 'masri', 'melah', 'mellegue', 'moula', 'nebhana', 'rmel', 'rmil', 'sarrat', 'sejnane', 'selbarrak', 'sficifa', 'sidiach', 'sidisaad', 'sidisalem', 'siliana', 'tine', 'zarga', 'ziatine']
+  duplicate Nom_Fr in master: []
+
+  Bassin_versant in master looks numeric (id?) -> sample: ['10300', '103', '101', '177', '7950', '390', '418', '48']
+  Bassin_versant in daily -> sample: ['10300.0', '1850.0', '103.0', '101.0', '177.0', '7950.0', '390.0', '418.0']
+
+  Nom_Ar master sample: ['?????????', '?????????', '??????', '?????']
+  Nom_Ar rows containing real Arabic script: 0/36
+  Nom_Ar rows containing real Arabic script (daily): 0/3132
+
+  Date format samples: ['2025-10-12T00:00:00', '2025-10-11T00:00:00', '2025-10-10T00:00:00']
